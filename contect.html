@@ -1,0 +1,2106 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PROPORA | Contact Us</title>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+
+:root{
+ --orange:#ff792e;
+ --pink:#ed1763;
+ --dark:#190711;
+ --muted:#c6a9b8;
+
+ /* Navbar-specific variables */
+ --pbz-bg:#170B19;
+ --pbz-pink:#F02E78;
+ --pbz-pink2:#FF659D;
+ --pbz-orange:#FF793F;
+ --pbz-gradient:linear-gradient(120deg,#F02E78,#FF793F);
+}
+
+body{
+ font-family:'Outfit',sans-serif;
+ background:#fff7fa;
+ color:#25101e;
+}
+
+
+/* NAVBAR RESET */
+
+.pbz-navbar,
+.pbz-navbar * {
+ box-sizing:border-box;
+}
+
+/* NAVBAR MAIN */
+
+.pbz-navbar {
+ position:fixed;
+ top:0;
+ left:0;
+ width:100%;
+ padding:17px 6%;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ z-index:1000;
+ background:rgba(23,11,25,.78);
+ backdrop-filter:blur(20px);
+ border-bottom:1px solid rgba(255,255,255,.08);
+ transition:.4s;
+ font-family:'Outfit',sans-serif;
+}
+
+.pbz-navbar.pbz-scrolled {
+ padding:12px 6%;
+ background:rgba(23,11,25,.96);
+ box-shadow:0 10px 40px #0005;
+}
+
+/* LOGO */
+
+.pbz-logo {
+ display:flex;
+ align-items:center;
+ gap:12px;
+ text-decoration:none;
+ color:white;
+}
+
+.pbz-logo-icon {
+ width:48px;
+ height:48px;
+ background:var(--pbz-gradient);
+ display:grid;
+ place-items:center;
+ border-radius:15px;
+ overflow:hidden;
+ box-shadow:0 5px 25px #f02e7855;
+ flex-shrink:0;
+}
+
+.pbz-logo-icon img {
+ width:100%;
+ height:100%;
+ object-fit:cover;
+}
+
+.pbz-logo h2 {
+ font-size:25px;
+ font-weight:900;
+ letter-spacing:1px;
+ margin:0;
+}
+
+.pbz-logo h2 span {
+ color:var(--pbz-orange);
+}
+
+.pbz-logo small {
+ display:block;
+ color:#F99AB9;
+ letter-spacing:2px;
+ font-size:9px;
+}
+
+/* NAVIGATION LINKS */
+
+.pbz-nav-links {
+ display:flex;
+ align-items:center;
+ gap:5px;
+ list-style:none;
+ margin:0;
+ padding:0;
+}
+
+.pbz-nav-links > li {
+ position:relative;
+}
+
+.pbz-nav-links > li > a {
+ display:flex;
+ align-items:center;
+ gap:7px;
+ padding:13px 12px;
+ font-size:13px;
+ font-weight:600;
+ color:#F5EAF2;
+ text-decoration:none;
+ transition:.3s;
+ position:relative;
+}
+
+.pbz-nav-links > li > a:hover {
+ color:var(--pbz-pink2);
+}
+
+.pbz-nav-links > li > a:after {
+ content:"";
+ position:absolute;
+ bottom:4px;
+ left:50%;
+ width:0;
+ height:2px;
+ background:var(--pbz-gradient);
+ transition:.3s;
+}
+
+.pbz-nav-links > li:hover > a:after {
+ width:60%;
+ left:20%;
+}
+
+.pbz-nav-links i {
+ font-size:10px;
+}
+
+/* MEGA DROPDOWN */
+
+.pbz-mega-menu {
+ position:absolute;
+ top:calc(100% + 20px);
+ left:0;
+ width:350px;
+ padding:20px;
+ background:#30172E;
+ border:1px solid #ffffff17;
+ border-radius:18px;
+ box-shadow:0 20px 60px #0008;
+ opacity:0;
+ visibility:hidden;
+ transform:translateY(15px);
+ transition:.3s;
+}
+
+.pbz-has-menu:hover .pbz-mega-menu {
+ opacity:1;
+ visibility:visible;
+ transform:translateY(0);
+}
+
+.pbz-mega-menu h4 {
+ color:#FF9CB9;
+ font-size:13px;
+ margin:0 0 14px;
+ letter-spacing:1px;
+}
+
+.pbz-mega-grid {
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:8px;
+}
+
+.pbz-mega-menu a {
+ display:flex;
+ align-items:center;
+ gap:10px;
+ padding:12px 9px;
+ border-radius:10px;
+ color:#F5EAF2;
+ font-size:12px;
+ text-decoration:none;
+ transition:.3s;
+}
+
+.pbz-mega-menu a i {
+ color:var(--pbz-orange);
+ font-size:16px;
+}
+
+.pbz-mega-menu a:hover {
+ background:#F02E7825;
+ color:#fff;
+}
+
+.pbz-mega-menu .pbz-view-all {
+ display:block;
+ text-align:center;
+ margin-top:12px;
+ color:var(--pbz-orange);
+ border-top:1px solid #ffffff17;
+ padding-top:15px;
+}
+
+/* POST PROPERTY BUTTON */
+
+.pbz-post-btn {
+ display:inline-flex;
+ align-items:center;
+ justify-content:center;
+ gap:9px;
+ padding:13px 21px;
+ border:0;
+ border-radius:11px;
+ color:white;
+ text-decoration:none;
+ font-size:13px;
+ font-weight:700;
+ background:var(--pbz-gradient);
+ box-shadow:0 8px 25px #f02e7840;
+ transition:.3s;
+ white-space:nowrap;
+}
+
+.pbz-post-btn:hover {
+ transform:translateY(-4px);
+ box-shadow:0 12px 35px #ff793f70;
+ color:white;
+}
+
+/* MOBILE MENU BUTTON */
+
+.pbz-menu-toggle {
+ display:none;
+ background:none;
+ border:0;
+ color:white;
+ font-size:24px;
+ cursor:pointer;
+}
+
+/* RESPONSIVE TABLET */
+
+@media(max-width:1100px) {
+
+ .pbz-nav-links > li > a {
+  padding:12px 7px;
+  font-size:11px;
+ }
+
+ .pbz-post-btn {
+  font-size:11px;
+  padding:12px;
+ }
+}
+
+/* RESPONSIVE MOBILE */
+
+@media(max-width:850px) {
+
+ .pbz-menu-toggle {
+  display:block;
+ }
+
+ .pbz-navbar {
+  padding:14px 5%;
+ }
+
+ .pbz-nav-links {
+  position:absolute;
+  top:100%;
+  left:0;
+  width:100%;
+  background:#211022;
+  display:flex;
+  flex-direction:column;
+  align-items:stretch;
+  gap:0;
+  max-height:0;
+  overflow:hidden;
+  opacity:0;
+  visibility:hidden;
+  padding:0 5%;
+  transition:.4s;
+ }
+
+ .pbz-nav-links.pbz-open {
+  max-height:85vh;
+  overflow-y:auto;
+  opacity:1;
+  visibility:visible;
+  padding:15px 5%;
+ }
+
+ .pbz-nav-links > li > a {
+  padding:15px;
+  font-size:14px;
+ }
+
+ .pbz-nav-links > li > a:after {
+  display:none;
+ }
+
+ .pbz-mega-menu {
+  display:none;
+  position:static;
+  opacity:1;
+  visibility:visible;
+  transform:none;
+  width:100%;
+  box-shadow:none;
+  margin-bottom:10px;
+ }
+
+ .pbz-has-menu.pbz-show .pbz-mega-menu {
+  display:block;
+ }
+
+ .pbz-navbar > .pbz-post-btn {
+  display:none;
+ }
+}
+
+/* SMALL MOBILE */
+
+@media(max-width:550px) {
+
+ .pbz-logo h2 {
+  font-size:21px;
+ }
+
+ .pbz-logo small {
+  font-size:8px;
+ }
+
+}
+
+/* MAIN SECTION */
+
+.pro-contact{
+ position:relative;
+ overflow:hidden;
+ padding:75px 6%;
+ background:
+ radial-gradient(ellipse at 0% 20%,#ff762818,transparent 35%),
+ radial-gradient(ellipse at 100% 90%,#e91e6318,transparent 40%),
+ #fff8fa;
+ isolation:isolate;
+}
+
+/* BACKGROUND DECORATIONS */
+
+.pro-contact .orb{
+ position:absolute;
+ border-radius:50%;
+ filter:blur(3px);
+ pointer-events:none;
+ z-index:-1;
+}
+
+.pro-contact .orb.one{
+ width:250px;height:250px;
+ background:#ff762825;
+ top:0;left:-120px;
+ animation:orbFloat 8s infinite alternate;
+}
+
+.pro-contact .orb.two{
+ width:300px;height:300px;
+ background:#e91e631b;
+ bottom:0;right:-140px;
+ animation:orbFloat 9s infinite alternate-reverse;
+}
+
+@keyframes orbFloat{
+ to{transform:translate(45px,-30px) scale(1.2)}
+}
+
+/* HEADER */
+
+.pro-heading{
+ text-align:center;
+ max-width:750px;
+ margin:0 auto 48px;
+ position:relative;
+}
+
+.pro-badge{
+ display:inline-flex;
+ align-items:center;
+ gap:8px;
+ padding:9px 19px;
+ border-radius:30px;
+ background:linear-gradient(120deg,#fff0e6,#ffe4ef);
+ border:1px solid #f9bfd2;
+ color:#c81759;
+ font-size:11px;
+ font-weight:800;
+ letter-spacing:2px;
+ box-shadow:0 7px 20px #e91e6310;
+}
+
+.pro-heading h1{
+ font-size:clamp(36px,5vw,57px);
+ font-weight:900;
+ line-height:1.12;
+ margin-top:20px;
+ color:#28101e;
+ letter-spacing:-1.5px;
+}
+
+.pro-heading h1 span{
+ background:linear-gradient(100deg,#ff7628,#e91e63);
+ -webkit-background-clip:text;
+ background-clip:text;
+ color:transparent;
+}
+
+.pro-heading p{
+ color:#8c7080;
+ font-size:14px;
+ line-height:1.9;
+ margin-top:15px;
+}
+
+/* MAIN GRID */
+
+.pro-grid{
+ max-width:1250px;
+ margin:auto;
+ display:grid;
+ grid-template-columns:1fr 1.2fr;
+ gap:27px;
+ position:relative;
+ z-index:1;
+}
+
+/* LEFT LUXURY PANEL */
+
+.pro-info{
+ background:linear-gradient(145deg,#361025,#1c091a 60%,#4b102f);
+ color:#fff;
+ border-radius:25px;
+ padding:32px;
+ position:relative;
+ overflow:hidden;
+ box-shadow:
+ 0 25px 50px #4c102c30,
+ inset 1px 1px 1px #ffffff40,
+ inset -3px -3px 10px #00000050;
+}
+
+/* Decorative circles */
+
+.pro-info:before{
+ content:"";
+ position:absolute;
+ width:250px;height:250px;
+ border-radius:50%;
+ background:#ed1763;
+ filter:blur(95px);
+ opacity:.28;
+ right:-110px;top:-100px;
+}
+
+.pro-info:after{
+ content:"";
+ position:absolute;
+ width:200px;height:200px;
+ border-radius:50%;
+ background:#ff792e;
+ filter:blur(90px);
+ opacity:.22;
+ bottom:-100px;left:-100px;
+}
+
+.pro-info-inner{
+ position:relative;
+ z-index:2;
+}
+
+.pro-info h2{
+ font-size:29px;
+ font-weight:800;
+ margin-bottom:10px;
+}
+
+.pro-info .intro{
+ font-size:12px;
+ line-height:1.9;
+ color:#d7b8c9;
+ max-width:340px;
+ margin-bottom:25px;
+}
+
+/* BRAND MARK */
+
+.pro-mini-brand{
+ display:flex;
+ align-items:center;
+ gap:10px;
+ margin-bottom:28px;
+}
+
+.pro-brand-icon{
+ width:43px;height:43px;
+ display:grid;
+ place-items:center;
+ border-radius:13px;
+ background:linear-gradient(145deg,#ff9b47,#ed1763);
+ box-shadow:0 5px 0 #7c1b49,0 12px 22px #ed176344;
+ font-size:20px;
+}
+
+.pro-brand-text strong{
+ display:block;
+ font-size:22px;
+ font-weight:900;
+ letter-spacing:1px;
+}
+
+.pro-brand-text strong span{color:#ff9147}
+
+.pro-brand-text small{
+ font-size:8px;
+ letter-spacing:2px;
+ color:#d8aabd;
+}
+
+/* CONTACT DETAIL */
+
+.pro-detail{
+ display:flex;
+ gap:14px;
+ align-items:center;
+ padding:13px;
+ margin-bottom:12px;
+ background:#ffffff0a;
+ border:1px solid #ffffff13;
+ border-radius:15px;
+ backdrop-filter:blur(12px);
+ transition:.35s;
+}
+
+.pro-detail:hover{
+ transform:translateX(7px);
+ background:#ffffff16;
+ border-color:#ed176366;
+}
+
+.pro-detail-icon{
+ width:43px;height:43px;
+ min-width:43px;
+ display:grid;
+ place-items:center;
+ background:linear-gradient(145deg,#ff8b36,#d4145a);
+ border-radius:13px;
+ box-shadow:0 6px 0 #831d4d,0 9px 18px #ed176344;
+ font-size:16px;
+}
+
+.pro-detail h4{
+ font-size:12px;
+ margin-bottom:4px;
+}
+
+.pro-detail p{
+ font-size:11px;
+ color:#d7b8c9;
+ line-height:1.6;
+ overflow-wrap:anywhere;
+}
+
+/* SOCIAL */
+
+.pro-social{
+ display:flex;
+ gap:11px;
+ margin-top:23px;
+ padding-top:20px;
+ border-top:1px solid #ffffff20;
+}
+
+.pro-social a{
+ width:37px;height:37px;
+ display:grid;
+ place-items:center;
+ border-radius:11px;
+ color:white;
+ text-decoration:none;
+ background:linear-gradient(145deg,#52223d,#28101f);
+ border:1px solid #ffffff30;
+ transition:.3s;
+}
+
+.pro-social a:hover{
+ transform:translateY(-6px) rotate(7deg);
+ background:linear-gradient(135deg,#ff792e,#ed1763);
+ box-shadow:0 9px 20px #ed176355;
+}
+
+/* FORM CARD */
+
+.pro-form{
+ background:rgba(255,255,255,.91);
+ border:1px solid #fff;
+ border-radius:25px;
+ padding:35px;
+ position:relative;
+ overflow:hidden;
+ box-shadow:
+ 0 25px 60px #9d255015,
+ 0 5px 18px #9d255010,
+ inset 1px 1px 2px #fff;
+}
+
+.pro-form:before{
+ content:"";
+ position:absolute;
+ height:5px;
+ top:0;left:0;width:100%;
+ background:linear-gradient(90deg,#ff792e,#ed1763,#ff792e);
+ background-size:200%;
+ animation:gradientMove 4s linear infinite;
+}
+
+@keyframes gradientMove{
+ to{background-position:200%}
+}
+
+.pro-form-head{
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:10px;
+ margin-bottom:25px;
+}
+
+.pro-form-head h2{
+ font-size:26px;
+ font-weight:900;
+ color:#2b1021;
+}
+
+.pro-form-head p{
+ color:#987b8c;
+ font-size:11px;
+ margin-top:6px;
+}
+
+.pro-form-symbol{
+ width:49px;height:49px;
+ min-width:49px;
+ border-radius:15px;
+ display:grid;
+ place-items:center;
+ color:white;
+ font-size:20px;
+ background:linear-gradient(135deg,#ff792e,#ed1763);
+ box-shadow:0 7px 0 #a82b55,0 12px 22px #ed176333;
+}
+
+/* FORM FIELDS */
+
+.pro-fields{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:17px;
+}
+
+.pro-field{
+ display:flex;
+ flex-direction:column;
+ gap:8px;
+}
+
+.pro-field.full{grid-column:1/-1}
+
+.pro-field label{
+ font-size:11px;
+ font-weight:700;
+ color:#4d263d;
+}
+
+.pro-field input,
+.pro-field select,
+.pro-field textarea{
+ width:100%;
+ padding:13px 14px;
+ border:1px solid #f0dce5;
+ border-radius:11px;
+ outline:none;
+ background:#fff9fc;
+ color:#36162b;
+ font-family:inherit;
+ font-size:12px;
+ transition:.3s;
+}
+
+.pro-field input:focus,
+.pro-field select:focus,
+.pro-field textarea:focus{
+ border-color:#e91e63;
+ box-shadow:0 0 0 4px #e91e6312;
+ background:white;
+ transform:translateY(-2px);
+}
+
+.pro-field textarea{
+ min-height:105px;
+ resize:vertical;
+}
+
+.pro-field input::placeholder,
+.pro-field textarea::placeholder{
+ color:#b9a3b0;
+}
+
+/* SUBMIT BUTTON */
+
+.pro-submit{
+ margin-top:23px;
+ width:100%;
+ padding:15px;
+ border:none;
+ border-radius:12px;
+ color:white;
+ font-family:inherit;
+ font-size:13px;
+ font-weight:800;
+ letter-spacing:.6px;
+ cursor:pointer;
+ background:linear-gradient(110deg,#ff792e,#ed1763);
+ box-shadow:0 6px 0 #9f204e,0 12px 22px #ed176333;
+ transition:.3s;
+ position:relative;
+ overflow:hidden;
+}
+
+.pro-submit:before{
+ content:"";
+ position:absolute;
+ top:0;left:-100%;
+ height:100%;width:60%;
+ background:linear-gradient(90deg,transparent,#ffffff55,transparent);
+ transform:skewX(-20deg);
+ transition:.6s;
+}
+
+.pro-submit:hover:before{left:140%}
+
+.pro-submit:hover{
+ transform:translateY(-4px);
+ box-shadow:0 10px 0 #9f204e,0 18px 30px #ed176344;
+}
+
+.pro-submit:active{
+ transform:translateY(3px);
+ box-shadow:0 3px 0 #9f204e;
+}
+
+.pro-submit i{margin-left:9px}
+
+/* TRUST STRIP */
+
+.pro-trust{
+ max-width:1250px;
+ margin:28px auto 0;
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:17px;
+ position:relative;
+ z-index:1;
+}
+
+.pro-trust-card{
+ background:rgba(255,255,255,.9);
+ border:1px solid #f4dce7;
+ border-radius:15px;
+ padding:17px;
+ display:flex;
+ align-items:center;
+ gap:13px;
+ box-shadow:0 9px 25px #9d25500b;
+ transition:.35s;
+}
+
+.pro-trust-card:hover{
+ transform:translateY(-6px);
+ box-shadow:0 17px 30px #9d255020;
+}
+
+.pro-trust-icon{
+ width:40px;height:40px;
+ min-width:40px;
+ display:grid;
+ place-items:center;
+ color:white;
+ border-radius:12px;
+ background:linear-gradient(135deg,#ff792e,#ed1763);
+ box-shadow:0 5px 0 #ad2856;
+}
+
+.pro-trust-card h4{
+ font-size:12px;
+ color:#321528;
+}
+
+.pro-trust-card p{
+ font-size:10px;
+ color:#987c8d;
+ margin-top:4px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:850px){
+ .pro-grid{grid-template-columns:1fr}
+}
+
+@media(max-width:600px){
+ .pro-contact{padding:55px 5%}
+ .pro-heading{margin-bottom:32px}
+ .pro-form{padding:25px 18px}
+ .pro-info{padding:26px 20px}
+ .pro-fields{grid-template-columns:1fr}
+ .pro-field.full{grid-column:auto}
+ .pro-trust{grid-template-columns:1fr}
+ .pro-form-head h2{font-size:22px}
+}
+
+@media(prefers-reduced-motion:reduce){
+ *,*:before,*:after{
+  animation:none!important;
+  transition:none!important;
+ }
+}
+
+/* Animated background */
+.pf-footer::before {
+    content: "";
+    position: absolute;
+    width: 400px;
+    height: 400px;
+    background: #e91e63;
+    opacity: .15;
+    filter: blur(120px);
+    top: -220px;
+    left: 20%;
+    border-radius: 50%;
+    animation: pfGlow 8s infinite alternate;
+    pointer-events: none;
+    z-index: -1;
+}
+
+.pf-footer::after {
+    content: "";
+    position: absolute;
+    width: 350px;
+    height: 350px;
+    background: #ff7628;
+    opacity: .13;
+    filter: blur(110px);
+    bottom: -220px;
+    right: 10%;
+    border-radius: 50%;
+    animation: pfGlow 7s infinite alternate-reverse;
+    pointer-events: none;
+    z-index: -1;
+}
+
+@keyframes pfGlow {
+    from { transform: translate(0,0) scale(1); }
+    to { transform: translate(60px,30px) scale(1.3); }
+}
+
+/* TOP ACCENT LINE */
+.pf-top-line {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background: linear-gradient(90deg,
+        transparent, #ff7628, #ff4b83, #e91e63, transparent);
+    background-size: 200% 100%;
+    animation: pfLine 4s linear infinite;
+}
+
+@keyframes pfLine {
+    to { background-position: 200% 0; }
+}
+
+/* MAIN GRID */
+.pf-container {
+    max-width: 1280px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: 1.45fr 1fr 1fr 1.25fr;
+    gap: 35px;
+    padding-bottom: 32px;
+    position: relative;
+    z-index: 1;
+}
+
+/* LOGO */
+.pf-logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+    color: #fff;
+    perspective: 500px;
+}
+
+.pf-logo-icon {
+    width: 49px;
+    height: 49px;
+    min-width: 49px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 15px;
+    font-size: 23px;
+    color: white;
+    background: linear-gradient(145deg, #ff9a43, #ff7628 45%, #d4145a);
+    box-shadow:
+        0 6px 0 #8c1949,
+        0 10px 22px #e91e6355,
+        inset 2px 2px 5px #ffffff80,
+        inset -3px -3px 7px #8c194955;
+    transform: translateY(-3px);
+    transition: .4s;
+}
+
+.pf-logo:hover .pf-logo-icon {
+    transform: rotateY(180deg) translateY(-3px);
+    box-shadow: 0 10px 30px #e91e6380;
+}
+
+.pf-logo-text h2 {
+    font-size: 29px;
+    line-height: 1;
+    font-weight: 900;
+    letter-spacing: 1.5px;
+    margin: 0;
+    color: #fff;
+}
+
+.pf-logo-text h2 span {
+    background: linear-gradient(90deg, #ff9b43, #ff4b83);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.pf-logo-text small {
+    display: block;
+    color: #d7a9bc;
+    font-size: 8px;
+    letter-spacing: 3px;
+    font-weight: 600;
+    margin-top: 5px;
+}
+
+/* DESCRIPTION */
+.pf-desc {
+    color: #c5aeba;
+    font-size: 12px;
+    line-height: 1.8;
+    margin: 16px 0;
+    max-width: 300px;
+}
+
+/* HEADINGS */
+.pf-heading {
+    font-size: 15px;
+    font-weight: 700;
+    margin: 5px 0 22px;
+    display: inline-block;
+    position: relative;
+    padding-bottom: 10px;
+    color: white;
+}
+
+.pf-heading::after {
+    content: "";
+    width: 35px;
+    height: 3px;
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    border-radius: 5px;
+    background: linear-gradient(90deg, #ff7628, #e91e63);
+    transition: .4s;
+}
+
+.pf-column:hover .pf-heading::after {
+    width: 75px;
+}
+
+/* LINKS */
+.pf-links {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.pf-links a {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    color: #c5aeba;
+    text-decoration: none;
+    font-size: 12px;
+    transition: .3s;
+    width: fit-content;
+}
+
+.pf-links a i {
+    font-size: 9px;
+    color: #ff7628;
+    transition: .3s;
+}
+
+.pf-links a:hover {
+    color: #ff8d49;
+    transform: translateX(6px);
+}
+
+.pf-links a:hover i {
+    color: #ff4b83;
+    transform: scale(1.3);
+}
+
+/* SOCIAL */
+.pf-social {
+    display: flex;
+    gap: 10px;
+    margin-top: 17px;
+}
+
+.pf-social a {
+    height: 34px;
+    width: 34px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    color: white;
+    border-radius: 10px;
+    font-size: 13px;
+    background: linear-gradient(145deg, #432039, #24101f);
+    border: 1px solid #81405d;
+    box-shadow: 3px 3px 7px #080308, -2px -2px 5px #ffffff0b;
+    transition: .35s;
+}
+
+.pf-social a:hover {
+    background: linear-gradient(135deg, #ff7628, #e91e63);
+    transform: translateY(-5px) rotate(-5deg);
+    border-color: transparent;
+    box-shadow: 0 7px 18px #e91e6355;
+}
+
+/* CONTACT */
+.pf-contact-item {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    margin-bottom: 14px;
+}
+
+.pf-contact-icon {
+    height: 33px;
+    width: 33px;
+    min-width: 33px;
+    border-radius: 10px;
+    background: linear-gradient(145deg, #ff7628, #d4145a);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 12px;
+    color: white;
+    box-shadow: 0 4px 12px #e91e6340;
+    transition: .3s;
+}
+
+.pf-contact-item:hover .pf-contact-icon {
+    transform: rotate(10deg) scale(1.1);
+}
+
+.pf-contact-item p {
+    margin: 0;
+    font-size: 11px;
+    line-height: 1.6;
+    color: #c5aeba;
+    overflow-wrap: anywhere;
+}
+
+/* MINI BADGE */
+.pf-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    color: #ffb18b;
+    font-size: 10px;
+    margin-top: 12px;
+    padding: 7px 11px;
+    border: 1px solid #a74666;
+    border-radius: 30px;
+    background: #e91e6310;
+}
+
+.pf-tag i {
+    color: #ff7628;
+    animation: pfPulse 1.8s infinite;
+}
+
+@keyframes pfPulse {
+    50% { opacity: .35; transform: scale(.85); }
+}
+
+/* BOTTOM BAR */
+.pf-bottom {
+    max-width: 1280px;
+    min-height: 48px;
+    margin: auto;
+    border-top: 1px solid #71334f;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    position: relative;
+    z-index: 1;
+}
+
+.pf-bottom p {
+    margin: 0;
+    color: #bd9aaa;
+    font-size: 10px;
+}
+
+.pf-bottom strong {
+    color: #ff914b;
+}
+
+.pf-heart {
+    color: #ff4b83;
+    display: inline-block;
+    animation: pfHeartbeat 1.3s infinite;
+}
+
+@keyframes pfHeartbeat {
+    50% { transform: scale(1.35); }
+}
+
+/* RESPONSIVE */
+@media(max-width: 950px) {
+    .pf-container {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 30px;
+    }
+}
+
+@media(max-width: 550px) {
+    .pf-footer {
+        padding: 35px 6% 0;
+    }
+
+    .pf-container {
+        grid-template-columns: 1fr 1fr;
+        gap: 28px 18px;
+        padding-bottom: 25px;
+    }
+
+    .pf-brand {
+        grid-column: 1 / -1;
+    }
+
+    .pf-heading {
+        font-size: 14px;
+        margin-bottom: 17px;
+    }
+
+    .pf-links {
+        gap: 11px;
+    }
+
+    .pf-links a {
+        font-size: 11px;
+    }
+
+    .pf-bottom {
+        padding: 14px 0;
+        justify-content: center;
+        text-align: center;
+    }
+}
+
+@media(max-width: 350px) {
+    .pf-container {
+        grid-template-columns: 1fr;
+    }
+
+    .pf-brand {
+        grid-column: auto;
+    }
+}
+
+/* ACCESSIBILITY */
+@media(prefers-reduced-motion: reduce) {
+    .pf-footer *,
+    .pf-footer::before,
+    .pf-footer::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+
+
+/* =========================================================
+   FINAL LAYOUT + OVERFLOW FIXES
+   ========================================================= */
+
+html,
+body {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: clip;
+}
+
+body {
+    min-width: 320px;
+}
+
+img,
+svg,
+video,
+iframe {
+    max-width: 100%;
+}
+
+.pbz-navbar {
+    gap: 12px;
+    max-width: 100%;
+}
+
+.pbz-logo {
+    flex: 0 0 auto;
+    min-width: 0;
+}
+
+.pbz-logo > div:last-child {
+    min-width: 0;
+}
+
+.pbz-logo h2 {
+    white-space: nowrap;
+}
+
+.pbz-nav-links {
+    flex: 1 1 auto;
+    min-width: 0;
+    justify-content: center;
+}
+
+.pbz-nav-links > li {
+    flex: 0 0 auto;
+}
+
+.pbz-post-btn {
+    flex: 0 0 auto;
+}
+
+.pro-contact,
+.pf-footer {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+}
+
+.pro-contact *,
+.pf-footer * {
+    min-width: 0;
+}
+
+.pro-grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+    width: 100%;
+}
+
+.pro-info,
+.pro-form {
+    min-width: 0;
+    width: 100%;
+}
+
+.pro-fields {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.pro-field {
+    min-width: 0;
+}
+
+.pro-field input,
+.pro-field select,
+.pro-field textarea {
+    min-width: 0;
+    max-width: 100%;
+}
+
+.pro-trust {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    width: 100%;
+}
+
+.pro-trust-card {
+    min-width: 0;
+}
+
+/* Footer base layout was missing from the original stylesheet */
+.pf-footer {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    padding: 55px 6% 0;
+    color: #fff;
+    background:
+        radial-gradient(ellipse at 10% 0%, #e91e6315, transparent 35%),
+        linear-gradient(145deg, #190711, #260d20 55%, #170711);
+    font-family: 'Outfit', sans-serif;
+}
+
+.pf-container {
+    width: 100%;
+    grid-template-columns:
+        minmax(0, 1.45fr)
+        minmax(0, 1fr)
+        minmax(0, 1fr)
+        minmax(0, 1.25fr);
+}
+
+.pf-brand,
+.pf-column {
+    min-width: 0;
+}
+
+.pf-desc,
+.pf-links a,
+.pf-contact-item p,
+.pf-bottom p {
+    overflow-wrap: anywhere;
+}
+
+@media (max-width: 1100px) and (min-width: 851px) {
+    .pbz-navbar {
+        padding-left: 3%;
+        padding-right: 3%;
+        gap: 7px;
+    }
+
+    .pbz-logo {
+        gap: 8px;
+    }
+
+    .pbz-logo-icon {
+        width: 42px;
+        height: 42px;
+    }
+
+    .pbz-logo h2 {
+        font-size: 20px;
+    }
+
+    .pbz-logo small {
+        font-size: 7px;
+        letter-spacing: 1.3px;
+    }
+
+    .pbz-nav-links {
+        gap: 0;
+    }
+
+    .pbz-nav-links > li > a {
+        padding-left: 6px;
+        padding-right: 6px;
+        font-size: 10px;
+    }
+
+    .pbz-post-btn {
+        padding: 11px 12px;
+        font-size: 10px;
+    }
+}
+
+@media (max-width: 850px) {
+    .pbz-navbar {
+        gap: 10px;
+    }
+
+    .pbz-nav-links {
+        flex: none;
+        justify-content: flex-start;
+    }
+
+    .pro-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .pf-container {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+    .pro-contact {
+        padding: 48px 16px;
+    }
+
+    .pro-heading h1 {
+        font-size: clamp(30px, 8vw, 42px);
+        letter-spacing: -0.8px;
+        overflow-wrap: anywhere;
+    }
+
+    .pro-info,
+    .pro-form {
+        border-radius: 18px;
+    }
+
+    .pro-form {
+        padding: 24px 16px;
+    }
+
+    .pro-fields {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .pro-field.full {
+        grid-column: auto;
+    }
+
+    .pro-trust {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .pf-footer {
+        padding: 42px 18px 0;
+    }
+
+    .pf-container {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 26px 16px;
+    }
+
+    .pf-brand {
+        grid-column: 1 / -1;
+    }
+
+    .pf-bottom {
+        justify-content: center;
+        text-align: center;
+    }
+}
+
+@media (max-width: 380px) {
+    .pbz-logo {
+        gap: 7px;
+    }
+
+    .pbz-logo-icon {
+        width: 38px;
+        height: 38px;
+        border-radius: 11px;
+    }
+
+    .pbz-logo h2 {
+        font-size: 17px;
+        letter-spacing: 0;
+    }
+
+    .pbz-logo small {
+        font-size: 6px;
+        letter-spacing: 1px;
+    }
+
+    .pbz-menu-toggle {
+        font-size: 21px;
+    }
+
+    .pf-container {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .pf-brand {
+        grid-column: auto;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+
+    <!-- PROPERTY BAZAR NAVBAR START -->
+
+<nav class="pbz-navbar" id="pbzNavbar">
+
+ <a href="index.html" class="pbz-logo">
+
+  <div class="pbz-logo-icon">
+   <i class="fa-solid fa-house-chimney"></i>
+  </div>
+
+  <div>
+   <h2>PROPERTY<span> BAZAR</span></h2>
+   <small>TAHSIL BARA PRAYAGRAJ</small>
+  </div>
+
+ </a>
+
+ <ul class="pbz-nav-links" id="pbzNavLinks">
+
+  <li>
+   <a href="index.html">Home</a>
+  </li>
+
+  <!-- BUY DROPDOWN -->
+
+  <li class="pbz-has-menu">
+
+   <a href="buy.html">
+    Buy <i class="fa-solid fa-chevron-down"></i>
+   </a>
+
+   <div class="pbz-mega-menu">
+
+    <h4>EXPLORE PROPERTIES</h4>
+
+    <div class="pbz-mega-grid">
+
+     <a href="buy.html">
+      <i class="fa-solid fa-house"></i> Houses
+     </a>
+
+     <a href="buy.html">
+      <i class="fa-solid fa-building"></i> Apartments
+     </a>
+
+     <a href="buy.html">
+      <i class="fa-solid fa-map"></i> Plots
+     </a>
+
+     <a href="buy.html">
+      <i class="fa-solid fa-crown"></i> Villas
+     </a>
+
+    </div>
+
+    <a href="#properties" class="pbz-view-all">
+     View All Properties →
+    </a>
+
+   </div>
+
+  </li>
+
+  <li>
+   <a href="index.html">Sell</a>
+  </li>
+
+  <!-- COMMERCIAL DROPDOWN -->
+
+  <li class="pbz-has-menu">
+
+   <a href="index.html">
+    Commercial <i class="fa-solid fa-chevron-down"></i>
+   </a>
+
+   <div class="pbz-mega-menu">
+
+    <h4>COMMERCIAL SPACES</h4>
+
+    <div class="pbz-mega-grid">
+
+     <a href="#categories">
+      <i class="fa-solid fa-store"></i> Shops
+     </a>
+
+     <a href="#categories">
+      <i class="fa-solid fa-briefcase"></i> Offices
+     </a>
+
+     <a href="#categories">
+      <i class="fa-solid fa-warehouse"></i> Warehouse
+     </a>
+
+     <a href="#categories">
+      <i class="fa-solid fa-industry"></i> Industrial
+     </a>
+
+    </div>
+
+   </div>
+
+  </li>
+
+  <li>
+   <a href="about.html">About Us</a>
+  </li>
+
+  <li>
+   <a href="CONTECT.html">Contact</a>
+  </li>
+
+ </ul>
+
+ <a href="#post" class="pbz-post-btn">
+  <i class="fa-solid fa-plus"></i> Post Property
+ </a>
+
+ <button class="pbz-menu-toggle" id="pbzMenuToggle" aria-label="Toggle navigation">
+  <i class="fa-solid fa-bars"></i>
+ </button>
+
+</nav>
+
+<section class="pro-contact" id="contact">
+
+<div class="orb one"></div>
+<div class="orb two"></div>
+
+<!-- HEADER -->
+
+<div class="pro-heading">
+
+ <div class="pro-badge">
+  <i class="fa-solid fa-sparkles"></i>
+  LET'S CONNECT WITH PROPORA
+ </div>
+
+ <h1>
+  Your Dream Property<br>
+  <span>Starts With A Conversation.</span>
+ </h1>
+
+ <p>
+  Whether you are buying, selling or renting,
+  our experts are ready to help you make
+  the right property decision.
+ </p>
+
+</div>
+
+<!-- MAIN GRID -->
+
+<div class="pro-grid">
+
+<!-- LEFT CONTACT PANEL -->
+
+<div class="pro-info">
+
+ <div class="pro-info-inner">
+
+  <div class="pro-mini-brand">
+
+   <div class="pro-brand-icon">
+    <i class="fa-solid fa-house-chimney"></i>
+   </div>
+
+   <div class="pro-brand-text">
+    <strong>PROP<span>ORA</span></strong>
+    <small>PREMIUM REAL ESTATE</small>
+   </div>
+
+  </div>
+
+  <h2>Get In Touch</h2>
+
+  <p class="intro">
+   Have a property in mind? Let's discuss
+   your requirements and find the right
+   opportunity for you.
+  </p>
+
+  <div class="pro-detail">
+   <div class="pro-detail-icon">
+    <i class="fa-solid fa-phone-volume"></i>
+   </div>
+   <div>
+    <h4>Call Our Experts</h4>
+    <p>+91 XXXXXXXXXX</p>
+   </div>
+  </div>
+
+  <div class="pro-detail">
+   <div class="pro-detail-icon">
+    <i class="fa-solid fa-envelope"></i>
+   </div>
+   <div>
+    <h4>Email Us</h4>
+    <p>info@example.com</p>
+   </div>
+  </div>
+
+  <div class="pro-detail">
+   <div class="pro-detail-icon">
+    <i class="fa-solid fa-location-dot"></i>
+   </div>
+   <div>
+    <h4>Visit Our Office</h4>
+    <p>Your Business Address</p>
+   </div>
+  </div>
+
+  <div class="pro-detail">
+   <div class="pro-detail-icon">
+    <i class="fa-regular fa-clock"></i>
+   </div>
+   <div>
+    <h4>Business Hours</h4>
+    <p>Monday - Saturday | 10 AM - 6 PM</p>
+   </div>
+  </div>
+
+  <div class="pro-social">
+   <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+   <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+   <a href="#" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+   <a href="#" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+  </div>
+
+ </div>
+</div>
+
+<!-- RIGHT FORM -->
+
+<div class="pro-form">
+
+ <div class="pro-form-head">
+  <div>
+   <h2>Send An Enquiry</h2>
+   <p>Share your requirements with our property experts.</p>
+  </div>
+
+  <div class="pro-form-symbol">
+   <i class="fa-solid fa-paper-plane"></i>
+  </div>
+ </div>
+
+ <form id="proContactForm">
+
+  <div class="pro-fields">
+
+   <div class="pro-field">
+    <label>Full Name *</label>
+    <input type="text" name="name" placeholder="Your full name" required>
+   </div>
+
+   <div class="pro-field">
+    <label>Email Address *</label>
+    <input type="email" name="email" placeholder="Your email address" required>
+   </div>
+
+   <div class="pro-field">
+    <label>Mobile Number *</label>
+    <input type="tel" name="phone" placeholder="Your mobile number"
+    pattern="[0-9+() -]{10,18}" required>
+   </div>
+
+   <div class="pro-field">
+    <label>Property Requirement *</label>
+    <select name="interest" required>
+     <option value="">Select Requirement</option>
+     <option>Buy Property</option>
+     <option>Rent Property</option>
+     <option>Sell Property</option>
+     <option>Residential Property</option>
+     <option>Commercial Property</option>
+     <option>Other</option>
+    </select>
+   </div>
+
+   <div class="pro-field full">
+    <label>Subject</label>
+    <input type="text" name="subject" placeholder="What is your enquiry about?">
+   </div>
+
+   <div class="pro-field full">
+    <label>Your Message *</label>
+    <textarea name="message" placeholder="Write your property requirements here..." required></textarea>
+   </div>
+
+  </div>
+
+  <button class="pro-submit" type="submit">
+   SUBMIT YOUR ENQUIRY
+   <i class="fa-solid fa-arrow-right"></i>
+  </button>
+
+ </form>
+
+</div>
+</div>
+
+<!-- TRUST CARDS -->
+
+<div class="pro-trust">
+
+ <div class="pro-trust-card">
+  <div class="pro-trust-icon">
+   <i class="fa-solid fa-house-circle-check"></i>
+  </div>
+  <div>
+   <h4>Property Assistance</h4>
+   <p>Guidance for your property journey</p>
+  </div>
+ </div>
+
+ <div class="pro-trust-card">
+  <div class="pro-trust-icon">
+   <i class="fa-solid fa-handshake"></i>
+  </div>
+  <div>
+   <h4>Personalised Support</h4>
+   <p>Solutions based on your needs</p>
+  </div>
+ </div>
+
+ <div class="pro-trust-card">
+  <div class="pro-trust-icon">
+   <i class="fa-solid fa-headset"></i>
+  </div>
+  <div>
+   <h4>Expert Consultation</h4>
+   <p>Get help from our property team</p>
+  </div>
+ </div>
+
+</div>
+
+</section>
+<footer class="pf-footer" id="site-footer">
+
+    <div class="pf-top-line"></div>
+
+    <div class="pf-container">
+
+        <!-- BRAND & LOGO -->
+        <div class="pf-brand">
+
+            <a href="#" class="pf-logo">
+                <div class="pf-logo-icon">
+                    <i class="fa-solid fa-house-chimney"></i>
+                </div>
+
+                <div class="pf-logo-text">
+                    <h2>PROP<span>ORA</span></h2>
+                    <small>PREMIUM REAL ESTATE</small>
+                </div>
+            </a>
+
+            <p class="pf-desc">
+                Discover exceptional properties and find
+                the perfect space for your lifestyle.
+                Your dream property begins with PROPORA.
+            </p>
+
+            <div class="pf-social">
+                <a href="#" aria-label="Facebook">
+                    <i class="fa-brands fa-facebook-f"></i>
+                </a>
+                <a href="#" aria-label="Instagram">
+                    <i class="fa-brands fa-instagram"></i>
+                </a>
+                <a href="#" aria-label="WhatsApp">
+                    <i class="fa-brands fa-whatsapp"></i>
+                </a>
+                <a href="#" aria-label="LinkedIn">
+                    <i class="fa-brands fa-linkedin-in"></i>
+                </a>
+            </div>
+
+            <div class="pf-tag">
+                <i class="fa-solid fa-circle-check"></i>
+                Your Trusted Property Partner
+            </div>
+
+        </div>
+
+        <!-- QUICK LINKS -->
+        <div class="pf-column">
+
+            <h3 class="pf-heading">Quick Links</h3>
+
+            <div class="pf-links">
+                <a href="index.html"><i class="fa-solid fa-chevron-right"></i> Home</a>
+                <a href="about.html"><i class="fa-solid fa-chevron-right"></i> About Us</a>
+                <a href="#properties"><i class="fa-solid fa-chevron-right"></i> Properties</a>
+                <a href="CONTECT.html"><i class="fa-solid fa-chevron-right"></i> Contact</a>
+            </div>
+
+        </div>
+
+        <!-- PROPERTY -->
+        <div class="pf-column">
+
+            <h3 class="pf-heading">Our Properties</h3>
+
+            <div class="pf-links">
+                <a href="buy.html"><i class="fa-solid fa-chevron-right"></i> Buy Property</a>
+                
+                <a href="buy.html"><i class="fa-solid fa-chevron-right"></i> Residential</a>
+                <a href="buy.html"><i class="fa-solid fa-chevron-right"></i> Commercial</a>
+                <a href="index.html"><i class="fa-solid fa-chevron-right"></i> Sell Property</a>
+            </div>
+
+        </div>
+
+        <!-- CONTACT -->
+        <div class="pf-column">
+
+            <h3 class="pf-heading">Contact Us</h3>
+
+            <div class="pf-contact-item">
+                <div class="pf-contact-icon">
+                    <i class="fa-solid fa-location-dot"></i>
+                </div>
+                <p>Your Business Address</p>
+            </div>
+
+            <div class="pf-contact-item">
+                <div class="pf-contact-icon">
+                    <i class="fa-solid fa-phone"></i>
+                </div>
+                <p>+91 XXXXXXXXXX</p>
+            </div>
+
+            <div class="pf-contact-item">
+                <div class="pf-contact-icon">
+                    <i class="fa-solid fa-envelope"></i>
+                </div>
+                <p>info@example.com</p>
+            </div>
+
+            <div class="pf-contact-item">
+                <div class="pf-contact-icon">
+                    <i class="fa-regular fa-clock"></i>
+                </div>
+                <p>Mon - Sat | 10 AM - 6 PM</p>
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- COPYRIGHT -->
+    <div class="pf-bottom">
+
+        <p>
+            © 2026 <strong>PROPORA</strong>. All Rights Reserved.
+        </p>
+
+        <p>
+            Crafted for Better Living
+            <span class="pf-heart">♥</span>
+        </p>
+
+    </div>
+</footer>
+
+<script>
+
+    /* NAVBAR SCROLL EFFECT */
+
+window.addEventListener('scroll',()=>{
+
+ document.getElementById('pbzNavbar')
+ .classList.toggle('pbz-scrolled',window.scrollY>40);
+
+});
+
+
+/* MOBILE MENU TOGGLE */
+
+const pbzToggle = document.getElementById('pbzMenuToggle');
+const pbzLinks = document.getElementById('pbzNavLinks');
+
+pbzToggle.addEventListener('click',()=>{
+
+ pbzLinks.classList.toggle('pbz-open');
+
+ pbzToggle.innerHTML = pbzLinks.classList.contains('pbz-open')
+ ? '<i class="fa-solid fa-xmark"></i>'
+ : '<i class="fa-solid fa-bars"></i>';
+
+});
+
+
+/* MOBILE DROPDOWNS */
+
+document.querySelectorAll('.pbz-has-menu > a').forEach(a=>{
+
+ a.addEventListener('click',e=>{
+
+  if(window.innerWidth<=850){
+
+   e.preventDefault();
+
+   a.parentElement.classList.toggle('pbz-show');
+
+  }
+
+ });
+
+});
+
+
+/* CLOSE MOBILE MENU */
+
+document.querySelectorAll('.pbz-nav-links a').forEach(a=>{
+
+ a.addEventListener('click',()=>{
+
+  if(
+   window.innerWidth<=850 &&
+   !a.parentElement.classList.contains('pbz-has-menu')
+  ){
+
+   pbzLinks.classList.remove('pbz-open');
+
+   pbzToggle.innerHTML='<i class="fa-solid fa-bars"></i>';
+
+  }
+
+ });
+
+});
+
+// ---------------------------------------------------------------
+document.getElementById("proContactForm")
+.addEventListener("submit",function(e){
+
+ e.preventDefault();
+
+ const data=new FormData(this);
+
+ const number="91XXXXXXXXXX";
+
+ if(!/^\d{10,15}$/.test(number)){
+  alert("Please add your actual WhatsApp business number.");
+  return;
+ }
+
+ const msg=
+ "PROPORA WEBSITE ENQUIRY\n\n"+
+ "Name: "+data.get("name")+"\n"+
+ "Email: "+data.get("email")+"\n"+
+ "Phone: "+data.get("phone")+"\n"+
+ "Requirement: "+data.get("interest")+"\n"+
+ "Subject: "+data.get("subject")+"\n"+
+ "Message: "+data.get("message");
+
+ const url="https://wa.me/"+number+
+ "?text="+encodeURIComponent(msg);
+
+ window.open(url,"_blank");
+
+});
+</script>
+
+</body>
+</html>

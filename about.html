@@ -1,0 +1,1895 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PROPERTY BAZAR | About Us</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+
+:root{
+ --pink:#c2185b;
+ --deep:#4b102e;
+ --orange:#ff7628;
+ --gold:#ffb27e;
+ --bg:#100812;
+ --white:#fff;
+}
+
+/* NAVBAR RESET */
+
+.pbz-navbar,
+.pbz-navbar * {
+ box-sizing:border-box;
+}
+
+/* NAVBAR MAIN */
+
+.pbz-navbar {
+ position:fixed;
+ top:0;
+ left:0;
+ width:100%;
+ padding:17px 6%;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ z-index:1000;
+ background:rgba(23,11,25,.78);
+ backdrop-filter:blur(20px);
+ border-bottom:1px solid rgba(255,255,255,.08);
+ transition:.4s;
+ font-family:'Outfit',sans-serif;
+}
+
+.pbz-navbar.pbz-scrolled {
+ padding:12px 6%;
+ background:rgba(23,11,25,.96);
+ box-shadow:0 10px 40px #0005;
+}
+
+/* LOGO */
+
+.pbz-logo {
+ display:flex;
+ align-items:center;
+ gap:12px;
+ text-decoration:none;
+ color:white;
+}
+
+.pbz-logo-icon {
+ width:48px;
+ height:48px;
+ background:var(--pbz-gradient);
+ display:grid;
+ place-items:center;
+ border-radius:15px;
+ overflow:hidden;
+ box-shadow:0 5px 25px #f02e7855;
+ flex-shrink:0;
+}
+
+.pbz-logo-icon img {
+ width:100%;
+ height:100%;
+ object-fit:cover;
+}
+
+.pbz-logo h2 {
+ font-size:25px;
+ font-weight:900;
+ letter-spacing:1px;
+ margin:0;
+}
+
+.pbz-logo h2 span {
+ color:var(--pbz-orange);
+}
+
+.pbz-logo small {
+ display:block;
+ color:#F99AB9;
+ letter-spacing:2px;
+ font-size:9px;
+}
+
+/* NAVIGATION LINKS */
+
+.pbz-nav-links {
+ display:flex;
+ align-items:center;
+ gap:5px;
+ list-style:none;
+ margin:0;
+ padding:0;
+}
+
+.pbz-nav-links > li {
+ position:relative;
+}
+
+.pbz-nav-links > li > a {
+ display:flex;
+ align-items:center;
+ gap:7px;
+ padding:13px 12px;
+ font-size:13px;
+ font-weight:600;
+ color:#F5EAF2;
+ text-decoration:none;
+ transition:.3s;
+ position:relative;
+}
+
+.pbz-nav-links > li > a:hover {
+ color:var(--pbz-pink2);
+}
+
+.pbz-nav-links > li > a:after {
+ content:"";
+ position:absolute;
+ bottom:4px;
+ left:50%;
+ width:0;
+ height:2px;
+ background:var(--pbz-gradient);
+ transition:.3s;
+}
+
+.pbz-nav-links > li:hover > a:after {
+ width:60%;
+ left:20%;
+}
+
+.pbz-nav-links i {
+ font-size:10px;
+}
+
+/* MEGA DROPDOWN */
+
+.pbz-mega-menu {
+ position:absolute;
+ top:calc(100% + 20px);
+ left:0;
+ width:350px;
+ padding:20px;
+ background:#30172E;
+ border:1px solid #ffffff17;
+ border-radius:18px;
+ box-shadow:0 20px 60px #0008;
+ opacity:0;
+ visibility:hidden;
+ transform:translateY(15px);
+ transition:.3s;
+}
+
+.pbz-has-menu:hover .pbz-mega-menu {
+ opacity:1;
+ visibility:visible;
+ transform:translateY(0);
+}
+
+.pbz-mega-menu h4 {
+ color:#FF9CB9;
+ font-size:13px;
+ margin:0 0 14px;
+ letter-spacing:1px;
+}
+
+.pbz-mega-grid {
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:8px;
+}
+
+.pbz-mega-menu a {
+ display:flex;
+ align-items:center;
+ gap:10px;
+ padding:12px 9px;
+ border-radius:10px;
+ color:#F5EAF2;
+ font-size:12px;
+ text-decoration:none;
+ transition:.3s;
+}
+
+.pbz-mega-menu a i {
+ color:var(--pbz-orange);
+ font-size:16px;
+}
+
+.pbz-mega-menu a:hover {
+ background:#F02E7825;
+ color:#fff;
+}
+
+.pbz-mega-menu .pbz-view-all {
+ display:block;
+ text-align:center;
+ margin-top:12px;
+ color:var(--pbz-orange);
+ border-top:1px solid #ffffff17;
+ padding-top:15px;
+}
+
+/* POST PROPERTY BUTTON */
+
+.pbz-post-btn {
+ display:inline-flex;
+ align-items:center;
+ justify-content:center;
+ gap:9px;
+ padding:13px 21px;
+ border:0;
+ border-radius:11px;
+ color:white;
+ text-decoration:none;
+ font-size:13px;
+ font-weight:700;
+ background:var(--pbz-gradient);
+ box-shadow:0 8px 25px #f02e7840;
+ transition:.3s;
+ white-space:nowrap;
+}
+
+.pbz-post-btn:hover {
+ transform:translateY(-4px);
+ box-shadow:0 12px 35px #ff793f70;
+ color:white;
+}
+
+/* MOBILE MENU BUTTON */
+
+.pbz-menu-toggle {
+ display:none;
+ background:none;
+ border:0;
+ color:white;
+ font-size:24px;
+ cursor:pointer;
+}
+
+/* RESPONSIVE TABLET */
+
+@media(max-width:1100px) {
+
+ .pbz-nav-links > li > a {
+  padding:12px 7px;
+  font-size:11px;
+ }
+
+ .pbz-post-btn {
+  font-size:11px;
+  padding:12px;
+ }
+}
+
+/* RESPONSIVE MOBILE */
+
+@media(max-width:850px) {
+
+ .pbz-menu-toggle {
+  display:block;
+ }
+
+ .pbz-navbar {
+  padding:14px 5%;
+ }
+
+ .pbz-nav-links {
+  position:absolute;
+  top:100%;
+  left:0;
+  width:100%;
+  background:#211022;
+  display:flex;
+  flex-direction:column;
+  align-items:stretch;
+  gap:0;
+  max-height:0;
+  overflow:hidden;
+  opacity:0;
+  visibility:hidden;
+  padding:0 5%;
+  transition:.4s;
+ }
+
+ .pbz-nav-links.pbz-open {
+  max-height:85vh;
+  overflow-y:auto;
+  opacity:1;
+  visibility:visible;
+  padding:15px 5%;
+ }
+
+ .pbz-nav-links > li > a {
+  padding:15px;
+  font-size:14px;
+ }
+
+ .pbz-nav-links > li > a:after {
+  display:none;
+ }
+
+ .pbz-mega-menu {
+  display:none;
+  position:static;
+  opacity:1;
+  visibility:visible;
+  transform:none;
+  width:100%;
+  box-shadow:none;
+  margin-bottom:10px;
+ }
+
+ .pbz-has-menu.pbz-show .pbz-mega-menu {
+  display:block;
+ }
+
+ .pbz-navbar > .pbz-post-btn {
+  display:none;
+ }
+}
+
+/* SMALL MOBILE */
+
+@media(max-width:550px) {
+
+ .pbz-logo h2 {
+  font-size:21px;
+ }
+
+ .pbz-logo small {
+  font-size:8px;
+ }
+
+}
+/* about ------------------ */
+html{scroll-behavior:smooth}
+
+body{
+ font-family:'Segoe UI',Arial,sans-serif;
+ background:var(--bg);
+ color:white;
+ overflow-x:hidden;
+}
+
+/* BACKGROUND EFFECT */
+body:before{
+ content:"";
+ position:fixed;
+ inset:0;
+ z-index:-2;
+ background:
+ radial-gradient(circle at 15% 20%,#a8175225,transparent 30%),
+ radial-gradient(circle at 85% 70%,#ff76281c,transparent 30%);
+}
+
+.glow{
+ position:fixed;
+ width:350px;
+ height:350px;
+ border-radius:50%;
+ filter:blur(100px);
+ background:#e91e6330;
+ top:10%;
+ left:-180px;
+ z-index:-1;
+ animation:glowmove 10s infinite alternate;
+ pointer-events:none;
+}
+
+@keyframes glowmove{
+ to{transform:translate(75vw,40vh);background:#ff762830}
+}
+
+/* PARTICLES */
+.particles{
+ position:fixed;
+ inset:0;
+ pointer-events:none;
+ z-index:-1;
+ overflow:hidden;
+}
+
+.particles span{
+ position:absolute;
+ width:4px;
+ height:4px;
+ background:var(--orange);
+ border-radius:50%;
+ box-shadow:0 0 12px var(--orange);
+ animation:float 12s linear infinite;
+}
+
+.particles span:nth-child(1){left:10%;top:90%;animation-delay:0s}
+.particles span:nth-child(2){left:25%;top:80%;animation-delay:3s}
+.particles span:nth-child(3){left:50%;top:95%;animation-delay:1s}
+.particles span:nth-child(4){left:75%;top:85%;animation-delay:5s}
+.particles span:nth-child(5){left:90%;top:90%;animation-delay:2s}
+.particles span:nth-child(6){left:40%;top:100%;animation-delay:4s}
+
+@keyframes float{
+ 0%{transform:translateY(0);opacity:0}
+ 20%{opacity:1}
+ 100%{transform:translateY(-100vh);opacity:0}
+}
+
+/* HERO */
+.hero{
+ min-height:500px;
+ display:flex;
+ align-items:center;
+ padding:75px 8%;
+ position:relative;
+ overflow:hidden;
+ background:
+ linear-gradient(90deg,#100812 5%,#301025df 48%,#10081266),
+ url("https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=1800") center/cover;
+}
+
+.hero:after{
+ content:"";
+ position:absolute;
+ width:400px;
+ height:400px;
+ border:1px solid #ff762855;
+ border-radius:50%;
+ right:8%;
+ top:50%;
+ transform:translateY(-50%);
+ box-shadow:0 0 0 30px #ff762810,
+ 0 0 0 60px #ff762808;
+ animation:rotate 25s linear infinite;
+}
+
+@keyframes rotate{to{transform:translateY(-50%) rotate(360deg)}}
+
+.hero-content{
+ position:relative;
+ z-index:2;
+ max-width:720px;
+ animation:slidein 1s ease;
+}
+
+@keyframes slidein{
+ from{opacity:0;transform:translateX(-45px)}
+ to{opacity:1;transform:translateX(0)}
+}
+
+.hero-tag{
+ display:inline-block;
+ color:var(--gold);
+ letter-spacing:4px;
+ font-size:12px;
+ padding:12px 18px;
+ border:1px solid #ff762866;
+ border-radius:30px;
+ background:#ff762811;
+ backdrop-filter:blur(10px);
+}
+
+.hero h1{
+ font-size:clamp(42px,6vw,76px);
+ line-height:1.1;
+ margin:25px 0;
+ font-weight:900;
+}
+
+.gradient-text{
+ background:linear-gradient(90deg,#ff7628,#ffcf9f,#ff7628);
+ background-size:200%;
+ -webkit-background-clip:text;
+ color:transparent;
+ animation:gradient 4s linear infinite;
+}
+
+@keyframes gradient{to{background-position:200%}}
+
+.hero p{
+ color:#e0d2de;
+ line-height:1.9;
+ max-width:570px;
+ font-size:15px;
+}
+
+.hero-btn{
+ display:inline-flex;
+ gap:12px;
+ align-items:center;
+ padding:16px 28px;
+ margin-top:30px;
+ border-radius:10px;
+ background:linear-gradient(120deg,var(--pink),var(--orange));
+ text-decoration:none;
+ color:white;
+ font-weight:bold;
+ box-shadow:0 10px 30px #ff762844;
+ transition:.4s;
+}
+
+.hero-btn:hover{
+ transform:translateY(-6px) scale(1.04);
+ box-shadow:0 15px 40px #ff762877;
+}
+
+/* COMMON */
+.container{
+ max-width:1250px;
+ margin:auto;
+ padding:95px 6%;
+}
+
+.label{
+ color:var(--orange);
+ font-size:12px;
+ font-weight:bold;
+ letter-spacing:4px;
+}
+
+.heading{
+ font-size:clamp(30px,4vw,47px);
+ margin:16px 0;
+ line-height:1.2;
+}
+
+.heading span{color:var(--orange)}
+
+.desc{
+ color:#bcaebc;
+ font-size:14px;
+ line-height:2;
+}
+
+/* INTRO */
+.intro{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:70px;
+ align-items:center;
+}
+
+.image-box{
+ position:relative;
+ perspective:1000px;
+}
+
+.main-image{
+ width:100%;
+ height:460px;
+ object-fit:cover;
+ border-radius:24px;
+ border:1px solid #ff762866;
+ box-shadow:0 25px 60px #0009;
+ transition:transform .2s ease;
+ transform-style:preserve-3d;
+}
+
+.image-box:after{
+ content:"";
+ position:absolute;
+ inset:-12px;
+ border:1px solid #ff762855;
+ border-radius:30px;
+ z-index:-1;
+ animation:borderpulse 3s infinite alternate;
+}
+
+@keyframes borderpulse{
+ to{transform:scale(1.03);opacity:.3}
+}
+
+.experience{
+ position:absolute;
+ bottom:30px;
+ left:-25px;
+ padding:22px 28px;
+ border-radius:16px;
+ background:linear-gradient(130deg,var(--pink),var(--orange));
+ box-shadow:0 15px 35px #0009;
+ animation:bob 3s ease-in-out infinite;
+}
+
+@keyframes bob{
+ 50%{transform:translateY(-12px)}
+}
+
+.experience i{font-size:26px}
+.experience h3{font-size:22px;margin-top:7px}
+.experience p{font-size:10px;letter-spacing:2px;margin-top:4px}
+
+.features{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:15px;
+ margin-top:30px;
+}
+
+.feature{
+ display:flex;
+ align-items:center;
+ gap:13px;
+ padding:14px;
+ border-radius:12px;
+ background:#ffffff07;
+ border:1px solid #ffffff12;
+ transition:.35s;
+}
+
+.feature:hover{
+ transform:translateY(-5px);
+ background:#ff762817;
+ border-color:#ff762877;
+}
+
+.feature i{
+ width:40px;
+ height:40px;
+ flex-shrink:0;
+ display:grid;
+ place-items:center;
+ border-radius:11px;
+ background:linear-gradient(130deg,var(--pink),var(--orange));
+}
+
+.feature h4{font-size:13px}
+.feature p{font-size:11px;color:#bcaebc;margin-top:5px}
+
+/* STATS */
+.stats-section{
+ background:linear-gradient(120deg,#54102f,#271021,#701642);
+ border-top:1px solid #ff762855;
+ border-bottom:1px solid #ff762855;
+ position:relative;
+ overflow:hidden;
+}
+
+.stats-section:before{
+ content:"";
+ position:absolute;
+ width:300px;
+ height:300px;
+ border:1px solid #ffffff16;
+ border-radius:50%;
+ left:-100px;
+ top:-170px;
+}
+
+.stats{
+ max-width:1200px;
+ margin:auto;
+ padding:55px 6%;
+ display:grid;
+ grid-template-columns:repeat(4,1fr);
+ gap:20px;
+}
+
+.stat{
+ text-align:center;
+ padding:25px 10px;
+ border-right:1px solid #ffffff20;
+ transition:.4s;
+}
+
+.stat:last-child{border:0}
+
+.stat:hover{transform:translateY(-8px)}
+
+.stat i{
+ font-size:27px;
+ color:var(--orange);
+ margin-bottom:15px;
+}
+
+.stat h2{
+ font-size:42px;
+ font-weight:900;
+}
+
+.stat p{
+ color:#e3cbdc;
+ font-size:11px;
+ letter-spacing:2px;
+ margin-top:8px;
+}
+
+/* MISSION VISION */
+.mv-grid{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:25px;
+ margin-top:40px;
+}
+
+.mv-card{
+ position:relative;
+ overflow:hidden;
+ padding:40px;
+ min-height:250px;
+ border-radius:22px;
+ background:linear-gradient(135deg,#381329,#1b101e);
+ border:1px solid #ff762833;
+ transition:.45s;
+ transform-style:preserve-3d;
+}
+
+.mv-card:before{
+ content:"";
+ position:absolute;
+ width:200px;
+ height:200px;
+ right:-70px;
+ top:-80px;
+ background:#ff762822;
+ filter:blur(40px);
+ border-radius:50%;
+}
+
+.mv-card:hover{
+ transform:perspective(900px) rotateX(3deg) rotateY(-3deg) translateY(-8px);
+ box-shadow:0 25px 55px #0008;
+ border-color:var(--orange);
+}
+
+.mv-icon{
+ width:65px;
+ height:65px;
+ display:grid;
+ place-items:center;
+ font-size:25px;
+ border-radius:18px;
+ background:linear-gradient(135deg,var(--pink),var(--orange));
+ box-shadow:0 10px 25px #ff762833;
+ margin-bottom:25px;
+ transition:.4s;
+}
+
+.mv-card:hover .mv-icon{
+ transform:rotateY(180deg);
+}
+
+.mv-card h3{font-size:23px;margin-bottom:14px}
+.mv-card p{color:#c5b4c2;font-size:14px;line-height:1.9}
+
+/* WHY US */
+.why-section{background:#190d1a}
+
+.why-grid{
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:22px;
+ margin-top:45px;
+}
+
+.why-card{
+ padding:32px 25px;
+ border-radius:20px;
+ background:linear-gradient(145deg,#291327,#170e19);
+ border:1px solid #ffffff12;
+ position:relative;
+ overflow:hidden;
+ transition:.4s;
+}
+
+.why-card:after{
+ content:"";
+ position:absolute;
+ width:100px;
+ height:100px;
+ right:-40px;
+ bottom:-40px;
+ border-radius:50%;
+ background:#ff762822;
+ filter:blur(25px);
+}
+
+.why-card:hover{
+ transform:translateY(-10px) scale(1.02);
+ border-color:#ff762888;
+ box-shadow:0 20px 45px #0008;
+}
+
+.why-card i{
+ font-size:30px;
+ color:var(--orange);
+ margin-bottom:22px;
+ transition:.4s;
+}
+
+.why-card:hover i{
+ transform:scale(1.25) rotate(-10deg);
+}
+
+.why-card h3{font-size:18px;margin-bottom:12px}
+.why-card p{font-size:13px;color:#bcaebc;line-height:1.9}
+
+/* CTA */
+.cta{
+ position:relative;
+ max-width:1100px;
+ margin:90px auto;
+ padding:75px 30px;
+ text-align:center;
+ border-radius:28px;
+ overflow:hidden;
+ background:
+ linear-gradient(120deg,#65113edd,#1c0c1ddd),
+ url("https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?w=1400") center/cover;
+ border:1px solid #ff762866;
+ box-shadow:0 25px 65px #0009;
+}
+
+.cta:before{
+ content:"";
+ position:absolute;
+ inset:10px;
+ border:1px solid #ffffff33;
+ border-radius:20px;
+ pointer-events:none;
+}
+
+.cta h2{
+ font-size:clamp(30px,4vw,46px);
+ margin-bottom:17px;
+}
+
+.cta p{
+ color:#e6d3e2;
+ font-size:14px;
+ line-height:1.9;
+}
+
+.cta a{
+ display:inline-flex;
+ gap:12px;
+ align-items:center;
+ margin-top:28px;
+ padding:16px 30px;
+ background:linear-gradient(110deg,var(--pink),var(--orange));
+ border-radius:10px;
+ color:white;
+ text-decoration:none;
+ font-size:13px;
+ font-weight:bold;
+ transition:.4s;
+}
+
+.cta a:hover{
+ transform:translateY(-6px) scale(1.04);
+ box-shadow:0 15px 35px #ff762877;
+}
+
+/* SCROLL REVEAL */
+.reveal{
+ opacity:0;
+ transform:translateY(45px);
+ transition:opacity .8s ease,transform .8s ease;
+}
+
+.reveal.show{
+ opacity:1;
+ transform:translateY(0);
+}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+ .intro{grid-template-columns:1fr;gap:55px}
+ .stats{grid-template-columns:repeat(2,1fr)}
+ .stat:nth-child(2){border-right:0}
+ .why-grid{grid-template-columns:repeat(2,1fr)}
+}
+
+@media(max-width:600px){
+ .hero{min-height:430px;padding:65px 6%}
+ .hero:after{right:-200px}
+ .container{padding:65px 6%}
+ .main-image{height:330px}
+ .experience{left:0}
+ .features{grid-template-columns:1fr}
+ .mv-grid,.why-grid{grid-template-columns:1fr}
+ .mv-card{padding:28px}
+ .stats{padding:30px 4%;gap:5px}
+ .stat{padding:20px 5px}
+ .stat h2{font-size:32px}
+ .stat p{font-size:9px;letter-spacing:1px}
+ .stat:nth-child(odd){border-right:1px solid #ffffff20}
+ .stat:nth-child(even){border-right:0}
+ .cta{margin:55px 5%;padding:55px 20px}
+}
+
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{
+  animation-duration:.01ms!important;
+  animation-iteration-count:1!important;
+  scroll-behavior:auto!important;
+  transition-duration:.01ms!important;
+ }
+ .reveal{opacity:1;transform:none}
+}
+/* footer --------------------- */
+.pf-footer {
+    --orange: #ff7628;
+    --pink: #e91e63;
+    --deep: #240817;
+
+    font-family: 'Outfit', sans-serif;
+    background: #190813;
+    color: #fff;
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    padding: 42px 7% 0;
+}
+
+/* Animated background */
+.pf-footer::before {
+    content: "";
+    position: absolute;
+    width: 400px;
+    height: 400px;
+    background: #e91e63;
+    opacity: .15;
+    filter: blur(120px);
+    top: -220px;
+    left: 20%;
+    border-radius: 50%;
+    animation: pfGlow 8s infinite alternate;
+    pointer-events: none;
+    z-index: -1;
+}
+
+.pf-footer::after {
+    content: "";
+    position: absolute;
+    width: 350px;
+    height: 350px;
+    background: #ff7628;
+    opacity: .13;
+    filter: blur(110px);
+    bottom: -220px;
+    right: 10%;
+    border-radius: 50%;
+    animation: pfGlow 7s infinite alternate-reverse;
+    pointer-events: none;
+    z-index: -1;
+}
+
+@keyframes pfGlow {
+    from { transform: translate(0,0) scale(1); }
+    to { transform: translate(60px,30px) scale(1.3); }
+}
+
+/* TOP ACCENT LINE */
+.pf-top-line {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background: linear-gradient(90deg,
+        transparent, #ff7628, #ff4b83, #e91e63, transparent);
+    background-size: 200% 100%;
+    animation: pfLine 4s linear infinite;
+}
+
+@keyframes pfLine {
+    to { background-position: 200% 0; }
+}
+
+/* MAIN GRID */
+.pf-container {
+    max-width: 1280px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: 1.45fr 1fr 1fr 1.25fr;
+    gap: 35px;
+    padding-bottom: 32px;
+    position: relative;
+    z-index: 1;
+}
+
+/* LOGO */
+.pf-logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+    color: #fff;
+    perspective: 500px;
+}
+
+.pf-logo-icon {
+    width: 49px;
+    height: 49px;
+    min-width: 49px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 15px;
+    font-size: 23px;
+    color: white;
+    background: linear-gradient(145deg, #ff9a43, #ff7628 45%, #d4145a);
+    box-shadow:
+        0 6px 0 #8c1949,
+        0 10px 22px #e91e6355,
+        inset 2px 2px 5px #ffffff80,
+        inset -3px -3px 7px #8c194955;
+    transform: translateY(-3px);
+    transition: .4s;
+}
+
+.pf-logo:hover .pf-logo-icon {
+    transform: rotateY(180deg) translateY(-3px);
+    box-shadow: 0 10px 30px #e91e6380;
+}
+
+.pf-logo-text h2 {
+    font-size: 29px;
+    line-height: 1;
+    font-weight: 900;
+    letter-spacing: 1.5px;
+    margin: 0;
+    color: #fff;
+}
+
+.pf-logo-text h2 span {
+    background: linear-gradient(90deg, #ff9b43, #ff4b83);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.pf-logo-text small {
+    display: block;
+    color: #d7a9bc;
+    font-size: 8px;
+    letter-spacing: 3px;
+    font-weight: 600;
+    margin-top: 5px;
+}
+
+/* DESCRIPTION */
+.pf-desc {
+    color: #c5aeba;
+    font-size: 12px;
+    line-height: 1.8;
+    margin: 16px 0;
+    max-width: 300px;
+}
+
+/* HEADINGS */
+.pf-heading {
+    font-size: 15px;
+    font-weight: 700;
+    margin: 5px 0 22px;
+    display: inline-block;
+    position: relative;
+    padding-bottom: 10px;
+    color: white;
+}
+
+.pf-heading::after {
+    content: "";
+    width: 35px;
+    height: 3px;
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    border-radius: 5px;
+    background: linear-gradient(90deg, #ff7628, #e91e63);
+    transition: .4s;
+}
+
+.pf-column:hover .pf-heading::after {
+    width: 75px;
+}
+
+/* LINKS */
+.pf-links {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.pf-links a {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    color: #c5aeba;
+    text-decoration: none;
+    font-size: 12px;
+    transition: .3s;
+    width: fit-content;
+}
+
+.pf-links a i {
+    font-size: 9px;
+    color: #ff7628;
+    transition: .3s;
+}
+
+.pf-links a:hover {
+    color: #ff8d49;
+    transform: translateX(6px);
+}
+
+.pf-links a:hover i {
+    color: #ff4b83;
+    transform: scale(1.3);
+}
+
+/* SOCIAL */
+.pf-social {
+    display: flex;
+    gap: 10px;
+    margin-top: 17px;
+}
+
+.pf-social a {
+    height: 34px;
+    width: 34px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    color: white;
+    border-radius: 10px;
+    font-size: 13px;
+    background: linear-gradient(145deg, #432039, #24101f);
+    border: 1px solid #81405d;
+    box-shadow: 3px 3px 7px #080308, -2px -2px 5px #ffffff0b;
+    transition: .35s;
+}
+
+.pf-social a:hover {
+    background: linear-gradient(135deg, #ff7628, #e91e63);
+    transform: translateY(-5px) rotate(-5deg);
+    border-color: transparent;
+    box-shadow: 0 7px 18px #e91e6355;
+}
+
+/* CONTACT */
+.pf-contact-item {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    margin-bottom: 14px;
+}
+
+.pf-contact-icon {
+    height: 33px;
+    width: 33px;
+    min-width: 33px;
+    border-radius: 10px;
+    background: linear-gradient(145deg, #ff7628, #d4145a);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 12px;
+    color: white;
+    box-shadow: 0 4px 12px #e91e6340;
+    transition: .3s;
+}
+
+.pf-contact-item:hover .pf-contact-icon {
+    transform: rotate(10deg) scale(1.1);
+}
+
+.pf-contact-item p {
+    margin: 0;
+    font-size: 11px;
+    line-height: 1.6;
+    color: #c5aeba;
+    overflow-wrap: anywhere;
+}
+
+/* MINI BADGE */
+.pf-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    color: #ffb18b;
+    font-size: 10px;
+    margin-top: 12px;
+    padding: 7px 11px;
+    border: 1px solid #a74666;
+    border-radius: 30px;
+    background: #e91e6310;
+}
+
+.pf-tag i {
+    color: #ff7628;
+    animation: pfPulse 1.8s infinite;
+}
+
+@keyframes pfPulse {
+    50% { opacity: .35; transform: scale(.85); }
+}
+
+/* BOTTOM BAR */
+.pf-bottom {
+    max-width: 1280px;
+    min-height: 48px;
+    margin: auto;
+    border-top: 1px solid #71334f;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    position: relative;
+    z-index: 1;
+}
+
+.pf-bottom p {
+    margin: 0;
+    color: #bd9aaa;
+    font-size: 10px;
+}
+
+.pf-bottom strong {
+    color: #ff914b;
+}
+
+.pf-heart {
+    color: #ff4b83;
+    display: inline-block;
+    animation: pfHeartbeat 1.3s infinite;
+}
+
+@keyframes pfHeartbeat {
+    50% { transform: scale(1.35); }
+}
+
+/* RESPONSIVE */
+@media(max-width: 950px) {
+    .pf-container {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 30px;
+    }
+}
+
+@media(max-width: 550px) {
+    .pf-footer {
+        padding: 35px 6% 0;
+    }
+
+    .pf-container {
+        grid-template-columns: 1fr 1fr;
+        gap: 28px 18px;
+        padding-bottom: 25px;
+    }
+
+    .pf-brand {
+        grid-column: 1 / -1;
+    }
+
+    .pf-heading {
+        font-size: 14px;
+        margin-bottom: 17px;
+    }
+
+    .pf-links {
+        gap: 11px;
+    }
+
+    .pf-links a {
+        font-size: 11px;
+    }
+
+    .pf-bottom {
+        padding: 14px 0;
+        justify-content: center;
+        text-align: center;
+    }
+}
+
+@media(max-width: 350px) {
+    .pf-container {
+        grid-template-columns: 1fr;
+    }
+
+    .pf-brand {
+        grid-column: auto;
+    }
+}
+
+</style>
+</head>
+
+<body>
+<!-- PROPERTY BAZAR NAVBAR START -->
+
+<nav class="pbz-navbar" id="pbzNavbar">
+
+ <a href="index.html" class="pbz-logo">
+
+  <div class="pbz-logo-icon">
+   <i class="fa-solid fa-house-chimney"></i>
+  </div>
+
+  <div>
+   <h2>PROPERTY<span> BAZAR</span></h2>
+   <small>TAHSEEL BARA PRAYAGRAJ</small>
+  </div>
+
+ </a>
+
+ <ul class="pbz-nav-links" id="pbzNavLinks">
+
+  <li>
+   <a href="index.html">Home</a>
+  </li>
+
+  <!-- BUY DROPDOWN -->
+
+  <li class="pbz-has-menu">
+
+   <a href="buy.html">
+    Buy <i class="fa-solid fa-chevron-down"></i>
+   </a>
+
+   <div class="pbz-mega-menu">
+
+    <h4>EXPLORE PROPERTIES</h4>
+
+    <div class="pbz-mega-grid">
+
+     <a href="buy.html">
+      <i class="fa-solid fa-house"></i> Houses
+     </a>
+
+     <a href="buy.html">
+      <i class="fa-solid fa-building"></i> Apartments
+     </a>
+
+     <a href="buy.html">
+      <i class="fa-solid fa-map"></i> Plots
+     </a>
+
+     <a href="buy.html">
+      <i class="fa-solid fa-crown"></i> Villas
+     </a>
+
+    </div>
+
+    <a href="#properties" class="pbz-view-all">
+     View All Properties →
+    </a>
+
+   </div>
+
+  </li>
+
+  <li>
+   <a href="#post">Sell</a>
+  </li>
+
+  <!-- COMMERCIAL DROPDOWN -->
+
+  <li class="pbz-has-menu">
+
+   <a href="#categories">
+    Commercial <i class="fa-solid fa-chevron-down"></i>
+   </a>
+
+   <div class="pbz-mega-menu">
+
+    <h4>COMMERCIAL SPACES</h4>
+
+    <div class="pbz-mega-grid">
+
+     <a href="#categories">
+      <i class="fa-solid fa-store"></i> Shops
+     </a>
+
+     <a href="#categories">
+      <i class="fa-solid fa-briefcase"></i> Offices
+     </a>
+
+     <a href="#categories">
+      <i class="fa-solid fa-warehouse"></i> Warehouse
+     </a>
+
+     <a href="#categories">
+      <i class="fa-solid fa-industry"></i> Industrial
+     </a>
+
+    </div>
+
+   </div>
+
+  </li>
+
+  <li>
+   <a href="about.html">About Us</a>
+  </li>
+
+  <li>
+   <a href="CONTECT.html">Contact</a>
+  </li>
+
+ </ul>
+
+ <a href="#post" class="pbz-post-btn">
+  <i class="fa-solid fa-plus"></i> Post Property
+ </a>
+
+ <button class="pbz-menu-toggle" id="pbzMenuToggle" aria-label="Toggle navigation">
+  <i class="fa-solid fa-bars"></i>
+ </button>
+
+</nav>
+<!-- ABOUT INTRO -->
+<section class="container" id="about">
+
+ <div class="intro">
+
+  <div class="image-box reveal" id="tiltBox">
+   <img class="main-image"
+    src="PIC/PIC (3).jpeg"
+    alt="Luxury property" style="background-size: cover;">
+
+   <div class="experience">
+    <i class="fa-solid fa-house-chimney"></i>
+    <h3>PROPERTY BAZAR</h3>
+    <p>YOUR PROPERTY PARTNER</p>
+   </div>
+  </div>
+
+  <div class="reveal">
+   <div class="label">WHO WE ARE</div>
+
+   <h2 class="heading">
+    Welcome To <span>PROPERTY BAZAR</span>
+   </h2>
+
+   <p class="desc">
+    PROPERTY BAZAR is a modern real estate brand focused on making
+    property discovery simple, convenient and inspiring.
+    We bring together a range of houses, apartments, plots
+    and luxury villas to help you explore the possibilities.
+    <br><br>
+    From finding your dream home to discovering a new
+    investment opportunity, we aim to make every step
+    of your property journey more comfortable and informed.
+   </p>
+
+   <div class="features">
+
+    <div class="feature">
+     <i class="fa-solid fa-house"></i>
+     <div><h4>Premium Properties</h4>
+      <p>Explore selected property options.</p></div>
+    </div>
+
+    <div class="feature">
+     <i class="fa-solid fa-handshake"></i>
+     <div><h4>Trusted Guidance</h4>
+      <p>Support throughout your journey.</p></div>
+    </div>
+
+    <div class="feature">
+     <i class="fa-solid fa-gem"></i>
+     <div><h4>Quality Choices</h4>
+      <p>Options for different lifestyles.</p></div>
+    </div>
+
+    <div class="feature">
+     <i class="fa-solid fa-headset"></i>
+     <div><h4>Customer Support</h4>
+      <p>Helpful property assistance.</p></div>
+    </div>
+
+   </div>
+  </div>
+
+ </div>
+</section>
+
+<!-- STATS -->
+<section class="stats-section">
+ <div class="stats">
+
+  <div class="stat reveal">
+   <i class="fa-solid fa-house"></i>
+   <h2 class="counter" data-target="4">0</h2>
+   <p>PROPERTY CATEGORIES</p>
+  </div>
+
+  <div class="stat reveal">
+   <i class="fa-solid fa-building"></i>
+   <h2 class="counter" data-target="1">0</h2>
+   <p>PROPERTY DESTINATION</p>
+  </div>
+
+  <div class="stat reveal">
+   <i class="fa-solid fa-star"></i>
+   <h2>100%</h2>
+   <p>COMMITMENT TO SERVICE</p>
+  </div>
+
+  <div class="stat reveal">
+   <i class="fa-solid fa-heart"></i>
+   <h2>YOU</h2>
+   <p>OUR FIRST PRIORITY</p>
+  </div>
+
+ </div>
+</section>
+
+<!-- MISSION VISION -->
+<section class="container">
+
+ <div class="reveal" style="text-align:center">
+  <div class="label">OUR PURPOSE</div>
+  <h2 class="heading">Mission & <span>Vision</span></h2>
+  <p class="desc">Our purpose is to make property discovery a better experience.</p>
+ </div>
+
+ <div class="mv-grid">
+
+  <div class="mv-card reveal">
+   <div class="mv-icon"><i class="fa-solid fa-bullseye"></i></div>
+   <h3>Our Mission</h3>
+   <p>
+    To simplify property discovery by offering accessible
+    information, helpful guidance and a customer-focused
+    experience that supports confident property decisions.
+   </p>
+  </div>
+
+  <div class="mv-card reveal">
+   <div class="mv-icon"><i class="fa-solid fa-eye"></i></div>
+   <h3>Our Vision</h3>
+   <p>
+    To create a trusted real estate platform that connects
+    people with meaningful property opportunities and
+    makes finding their dream space easier.
+   </p>
+  </div>
+
+ </div>
+</section>
+
+<!-- WHY CHOOSE US -->
+<section class="why-section">
+ <div class="container">
+
+  <div class="reveal" style="text-align:center">
+   <div class="label">THE PROPERTY BAZAR ADVANTAGE</div>
+   <h2 class="heading">Why Choose <span>Us?</span></h2>
+   <p class="desc">A better experience at every step of your property journey.</p>
+  </div>
+
+  <div class="why-grid">
+
+   <div class="why-card reveal">
+    <i class="fa-solid fa-star"></i>
+    <h3>Curated Choices</h3>
+    <p>Explore a variety of property categories in one convenient place.</p>
+   </div>
+
+   <div class="why-card reveal">
+    <i class="fa-solid fa-shield-halved"></i>
+    <h3>Transparency</h3>
+    <p>We value clear communication and informed property decisions.</p>
+   </div>
+
+   <div class="why-card reveal">
+    <i class="fa-solid fa-users"></i>
+    <h3>Customer First</h3>
+    <p>Your needs and preferences remain at the heart of our approach.</p>
+   </div>
+
+   <div class="why-card reveal">
+    <i class="fa-solid fa-location-dot"></i>
+    <h3>Property Opportunities</h3>
+    <p>Discover property options in locations that match your interests.</p>
+   </div>
+
+   <div class="why-card reveal">
+    <i class="fa-solid fa-comments"></i>
+    <h3>Personal Assistance</h3>
+    <p>Get helpful guidance to understand your property options.</p>
+   </div>
+
+   <div class="why-card reveal">
+    <i class="fa-solid fa-heart"></i>
+    <h3>Built Around You</h3>
+    <p>We focus on making your property search comfortable and convenient.</p>
+   </div>
+
+  </div>
+ </div>
+</section>
+
+<!-- CTA -->
+<section class="cta reveal" id="contact">
+ <h2>Let's Find Your <span class="gradient-text">Dream Property</span></h2>
+ <p>
+  Your next chapter begins with the right space.<br>
+  Explore properties and take the first step with PROPERTY BAZAR.
+ </p>
+
+ <a href="contact.html">
+  GET IN TOUCH <i class="fa-solid fa-arrow-right"></i>
+ </a>
+</section>
+<footer class="pf-footer" id="contact">
+
+    <div class="pf-top-line"></div>
+
+    <div class="pf-container">
+
+        <!-- BRAND & LOGO -->
+        <div class="pf-brand">
+
+            <a href="#" class="pf-logo">
+                <div class="pf-logo-icon">
+                    <i class="fa-solid fa-house-chimney"></i>
+                </div>
+
+                <div class="pf-logo-text">
+                    <h2>PROPERTY<span> BAZAR</span></h2>
+                    <small>PREMIUM REAL ESTATE</small>
+                </div>
+            </a>
+
+            <p class="pf-desc">
+                Discover exceptional properties and find
+                the perfect space for your lifestyle.
+                Your dream property begins with PROPERTY BAZAR.
+            </p>
+
+            <div class="pf-social">
+                <a href="#" aria-label="Facebook">
+                    <i class="fa-brands fa-facebook-f"></i>
+                </a>
+                <a href="#" aria-label="Instagram">
+                    <i class="fa-brands fa-instagram"></i>
+                </a>
+                <a href="#" aria-label="WhatsApp">
+                    <i class="fa-brands fa-whatsapp"></i>
+                </a>
+                <a href="#" aria-label="LinkedIn">
+                    <i class="fa-brands fa-linkedin-in"></i>
+                </a>
+            </div>
+
+            <div class="pf-tag">
+                <i class="fa-solid fa-circle-check"></i>
+                Your Trusted Property Partner
+            </div>
+
+        </div>
+
+        <!-- QUICK LINKS -->
+        <div class="pf-column">
+
+            <h3 class="pf-heading">Quick Links</h3>
+
+            <div class="pf-links">
+                <a href="#"><i class="fa-solid fa-chevron-right"></i> Home</a>
+                <a href="about.html"><i class="fa-solid fa-chevron-right"></i> About Us</a>
+                <a href="buy.html"><i class="fa-solid fa-chevron-right"></i> Properties</a>
+                <a href="CONTECT.html"><i class="fa-solid fa-chevron-right"></i> Contact</a>
+            </div>
+
+        </div>
+
+        <!-- PROPERTY -->
+        <div class="pf-column">
+
+            <h3 class="pf-heading">Our Properties</h3>
+
+            <div class="pf-links">
+                <a href="buy.html"><i class="fa-solid fa-chevron-right"></i> Buy Property</a>
+                
+                <a href="buy.html"><i class="fa-solid fa-chevron-right"></i> Residential</a>
+                <a href="buy.html"><i class="fa-solid fa-chevron-right"></i> Commercial</a>
+                <a href="buy.html"><i class="fa-solid fa-chevron-right"></i> Sell Property</a>
+            </div>
+
+        </div>
+
+        <!-- CONTACT -->
+        <div class="pf-column">
+
+            <h3 class="pf-heading">Contact Us</h3>
+
+            <div class="pf-contact-item">
+                <div class="pf-contact-icon">
+                    <i class="fa-solid fa-location-dot"></i>
+                </div>
+                <p>Your Business Address</p>
+            </div>
+
+            <div class="pf-contact-item">
+                <div class="pf-contact-icon">
+                    <i class="fa-solid fa-phone"></i>
+                </div>
+                <p>+91 XXXXXXXXXX</p>
+            </div>
+
+            <div class="pf-contact-item">
+                <div class="pf-contact-icon">
+                    <i class="fa-solid fa-envelope"></i>
+                </div>
+                <p>info@example.com</p>
+            </div>
+
+            <div class="pf-contact-item">
+                <div class="pf-contact-icon">
+                    <i class="fa-regular fa-clock"></i>
+                </div>
+                <p>Mon - Sat | 10 AM - 6 PM</p>
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- COPYRIGHT -->
+    <div class="pf-bottom">
+
+        <p>
+            © 2026 <strong>PROPERTY BAZAR</strong>. All Rights Reserved.
+        </p>
+
+        <p>
+            Crafted for Better Living
+            <span class="pf-heart">♥</span>
+        </p>
+
+    </div>
+
+</footer>
+
+
+<script>
+
+/* NAVBAR SCROLL EFFECT */
+
+window.addEventListener('scroll',()=>{
+
+ document.getElementById('pbzNavbar')
+ .classList.toggle('pbz-scrolled',window.scrollY>40);
+
+});
+
+
+/* MOBILE MENU TOGGLE */
+
+const pbzToggle = document.getElementById('pbzMenuToggle');
+const pbzLinks = document.getElementById('pbzNavLinks');
+
+pbzToggle.addEventListener('click',()=>{
+
+ pbzLinks.classList.toggle('pbz-open');
+
+ pbzToggle.innerHTML = pbzLinks.classList.contains('pbz-open')
+ ? '<i class="fa-solid fa-xmark"></i>'
+ : '<i class="fa-solid fa-bars"></i>';
+
+});
+
+
+/* MOBILE DROPDOWNS */
+
+document.querySelectorAll('.pbz-has-menu > a').forEach(a=>{
+
+ a.addEventListener('click',e=>{
+
+  if(window.innerWidth<=850){
+
+   e.preventDefault();
+
+   a.parentElement.classList.toggle('pbz-show');
+
+  }
+
+ });
+
+});
+
+
+/* CLOSE MOBILE MENU */
+
+document.querySelectorAll('.pbz-nav-links a').forEach(a=>{
+
+ a.addEventListener('click',()=>{
+
+  if(
+   window.innerWidth<=850 &&
+   !a.parentElement.classList.contains('pbz-has-menu')
+  ){
+
+   pbzLinks.classList.remove('pbz-open');
+
+   pbzToggle.innerHTML='<i class="fa-solid fa-bars"></i>';
+
+  }
+
+ });
+
+});
+
+
+
+/* SCROLL REVEAL */
+const observer = new IntersectionObserver((entries)=>{
+ entries.forEach(entry=>{
+  if(entry.isIntersecting){
+   entry.target.classList.add("show");
+   observer.unobserve(entry.target);
+  }
+ });
+},{threshold:0.12});
+
+document.querySelectorAll(".reveal").forEach(el=>{
+ observer.observe(el);
+});
+
+/* COUNTER ANIMATION */
+const counters = document.querySelectorAll(".counter");
+
+const counterObserver = new IntersectionObserver((entries)=>{
+ entries.forEach(entry=>{
+  if(entry.isIntersecting){
+   const el=entry.target;
+   const target=Number(el.dataset.target);
+   let current=0;
+   const increment=Math.max(1,Math.ceil(target/35));
+
+   const timer=setInterval(()=>{
+    current+=increment;
+    if(current>=target){
+     current=target;
+     clearInterval(timer);
+    }
+    el.textContent=current+"+";
+   },35);
+
+   counterObserver.unobserve(el);
+  }
+ });
+},{threshold:0.7});
+
+counters.forEach(counter=>counterObserver.observe(counter));
+
+/* 3D IMAGE TILT */
+const tiltBox=document.getElementById("tiltBox");
+const tiltImage=tiltBox.querySelector("img");
+
+if(window.matchMedia("(hover:hover) and (pointer:fine)").matches){
+ tiltBox.addEventListener("mousemove",(e)=>{
+  const rect=tiltBox.getBoundingClientRect();
+  const x=(e.clientX-rect.left)/rect.width;
+  const y=(e.clientY-rect.top)/rect.height;
+
+  const rotateY=(x-.5)*12;
+  const rotateX=(.5-y)*12;
+
+  tiltImage.style.transform=
+   `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale(1.03)`;
+ });
+
+ tiltBox.addEventListener("mouseleave",()=>{
+  tiltImage.style.transform=
+   "perspective(1000px) rotateX(0) rotateY(0) scale(1)";
+ });
+}
+
+</script>
+
+</body>
+</html>
